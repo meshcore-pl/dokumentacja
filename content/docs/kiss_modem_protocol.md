@@ -1,10 +1,9 @@
 ---
 title: Protokół modemu KISS
-description: Protokół modemu KISS MeshCore: konfiguracja portu szeregowego, format ramek, standardowe polecenia TNC oraz sterowanie radiem przez SetHardware.
-order: 5
+description: Dokumentacja protokołu modemu KISS w MeshCore opisuje konfigurację portu szeregowego, format ramek, polecenia TNC i sterowanie radiem przez SetHardware.
 sourceUrl: https://docs.meshcore.io/kiss_modem_protocol
 createdAt: 22.08.2026
-updatedAt: 10.11.2026
+updatedAt: 3.12.2026
 ---
 
 # Protokół modemu KISS MeshCore
@@ -123,10 +122,19 @@ Funkcje MeshCore są dostępne przez standardowe polecenie KISS SetHardware. Pie
 | Reboot          | `0x18`  | -                                                         |
 | SetSignalReport | `0x19`  | Włączenie (1): 0x00=wyłączone, wartość niezerowa=włączone |
 | GetSignalReport | `0x1A`  | -                                                         |
+| GetCapabilities | `0x1B` | - |
+| SetAgcResetInterval | `0x1C` | Sekundy (2), zakres 0-1020, 0=wyłączone |
+| GetAgcResetInterval | `0x1D` | - |
+| SetFemState | `0x1E` | Maska zmian (1) + maska wartości (1) |
+| GetFemState | `0x1F` | - |
+| SetRxBoostedGain | `0x20` | Włączenie (1), 0x00=wyłączone, wartość niezerowa=włączone |
+| GetRxBoostedGain | `0x21` | - |
 
 ### Subpolecenia odpowiedzi (TNC do hosta)
 
 Kod odpowiedzi powstaje przez ustawienie najstarszego bitu kodu polecenia: `response = command | 0x80`. Odpowiedzi ogólne i niewywołane żądaniem używają zakresu `0xF0`+.
+
+Polecenia SetSignalReport, SetAgcResetInterval, SetFemState i SetRxBoostedGain zwracają odpowiedź odpowiadającą poleceniu Get dla tego samego ustawienia. Modem nie wysyła kodów `0x9C`, `0x9E` ani `0xA0`.
 
 | Subpolecenie | Wartość | Dane                                           |
 |--------------|---------|------------------------------------------------|
@@ -152,6 +160,10 @@ Kod odpowiedzi powstaje przez ustawienie najstarszego bitu kodu polecenia: `resp
 | DeviceName   | `0x96`  | Nazwa (zmienna długość, UTF-8)                 |
 | Pong         | `0x97`  | -                                              |
 | SignalReport | `0x9A`  | Status (1): 0x00=wyłączony, 0x01=włączony      |
+| Capabilities | `0x9B` | Maska funkcji (4) |
+| AgcResetInterval | `0x9D` | Obowiązujący interwał w sekundach (2) |
+| FemState | `0x9F` | Maska obsługiwanych funkcji (1) + maska wartości (1) |
+| RxBoostedGain | `0xA1` | Status (1), 0x00=wyłączone, 0x01=włączone |
 | OK           | `0xF0`  | -                                              |
 | Error        | `0xF1`  | Kod błędu (1)                                  |
 | TxDone       | `0xF8`  | Wynik (1): 0x00=niepowodzenie, 0x01=sukces     |
@@ -168,6 +180,7 @@ Kod odpowiedzi powstaje przez ustawienie najstarszego bitu kodu polecenia: `resp
 | UnknownCmd    | `0x05`  | Nieznane subpolecenie            |
 | EncryptFailed | `0x06`  | Szyfrowanie nie powiodło się     |
 | TxBusy        | `0x07`  | Zajęty nadajnik lub pełna kolejka danych do hosta |
+| Unsupported   | `0x08` | Polecenie nieobsługiwane przez tę płytkę |
 
 ### Zdarzenia niewywołane żądaniem
 
@@ -220,7 +233,81 @@ Wszystkie wartości w formacie little-endian.
 |-------------|---------|---------------------------|
 | Noise floor | 2 bajty | int16_t, dBm (ze znakiem) |
 
-Modem rekalibruje Noise Floor (poziom szumu) co 2 sekundy, z resetem AGC co 30 sekund.
+Modem ponownie kalibruje poziom szumu co 2 sekundy. Resetuje AGC zgodnie ze skonfigurowanym interwałem, domyślnie co 32 sekundy.
+
+### Obsługiwane funkcje (odpowiedź Capabilities)
+
+Wszystkie wartości w formacie little-endian. Host powinien wysłać GetCapabilities, ponieważ płytki z tą samą wersją firmware mogą udostępniać różne funkcje. Modem z wersją KISS wcześniejszą niż 2 odpowiada `UnknownCmd`. Host powinien potraktować tę odpowiedź jak pustą maskę funkcji.
+
+| Pole | Rozmiar | Opis |
+|------|---------|------|
+| Feature bits | 4 bajty | Maska bitowa typu uint32_t |
+
+| Bit | Wartość | Opis |
+|-----|---------|------|
+| 0 | `0x01` | Konfiguracja interwału resetu AGC (zawsze ustawiony) |
+| 1 | `0x02` | Sterowanie zewnętrznym wzmacniaczem odbiorczym FEM (LNA) |
+| 2 | `0x04` | Sterowanie zewnętrznym wzmacniaczem nadawczym FEM (PA) |
+| 3 | `0x08` | Sterowanie trybem podbitego wzmocnienia odbioru układu radiowego |
+
+Pozostałe bity są zarezerwowane i mają wartość 0.
+
+### Interwał resetu AGC (SetAgcResetInterval / odpowiedź AgcResetInterval)
+
+Wszystkie wartości w formacie little-endian.
+
+| Pole | Rozmiar | Opis |
+|------|---------|------|
+| Seconds | 2 bajty | uint16_t, 0 wyłącza resetowanie, maksimum 1020 |
+
+Modem okresowo resetuje AGC, gdy radio nie nadaje, a dane do hosta nie zalegają w kolejce. Tak jak w ustawieniu MeshCore `agc.reset.interval`, zaokrągla żądany interwał w dół do wielokrotności 4 s. Wartości od 1 do 3 wyłączają resetowanie, a wartości powyżej 1020 zwracają `InvalidParam`. SetAgcResetInterval zwraca AgcResetInterval z obowiązującą wartością i rozpoczyna odliczanie od nowa.
+
+Domyślny interwał wynosi 32 s. Wcześniejszy stały interwał 30 s zmieniono na wielokrotność 4 s, którą można ustawić poleceniem. Ustawienie nie jest zapisywane trwale. Host powinien wysłać je ponownie po ponownym połączeniu lub restarcie modemu.
+
+### Stan FEM (SetFemState / odpowiedź FemState)
+
+Polecenia sterują wzmocnieniem zewnętrznego modułu radiowego LoRa FEM, niezależnie od trybu wzmocnienia odbioru w samym układzie radiowym. Za przełączanie FEM między nadawaniem i odbiorem nadal odpowiada płytka.
+
+| Bit | Wartość | Opis |
+|-----|---------|------|
+| 0 | `0x01` | Wzmocnienie odbioru (LNA włączony) |
+| 1 | `0x02` | Wzmocnienie nadawania (PA w trybie wysokiego wzmocnienia) |
+
+Dane polecenia SetFemState:
+
+| Pole | Rozmiar | Opis |
+|------|---------|------|
+| Apply mask | 1 bajt | Maska zmian. Modem zmienia wyłącznie wskazane bity. |
+| Value mask | 1 bajt | Nowe wartości bitów wskazanych w masce zmian. |
+
+Dane odpowiedzi FemState:
+
+| Pole | Rozmiar | Opis |
+|------|---------|------|
+| Capability mask | 1 bajt | Bity, którymi płytka pozwala sterować. |
+| Value mask | 1 bajt | Bieżące wartości bitów. Bity bez możliwości sterowania zawsze mają wartość 0. |
+
+Aby włączyć wzmocnienie odbioru bez zmiany wzmocnienia nadawania, ustaw obie maski na `0x01`.
+
+Jeżeli maska zmian zawiera bit spoza maski obsługiwanych funkcji, w tym bit zarezerwowany, modem zwraca `Unsupported` i nie modyfikuje stanu. W pozostałych przypadkach SetFemState zwraca FemState z odczytem stanu płytki. Jeśli odczytany bit różni się od żądanego, zmiana tego bitu nie weszła w życie.
+
+Modem odpowiada na SetFemState i GetFemState, łącznie z błędami, w kolejności odebrania żądań. Jeśli SetFemState nadejdzie podczas nadawania pakietu, przed umieszczeniem TxDone w kolejce, modem zastosuje zmianę po TxDone i dopiero wtedy odpowie. Kolejne żądania FEM czekają za tym żądaniem. W kolejce mogą czekać do czterech żądań FEM. Po zapełnieniu kolejki modem od razu zwraca `TxBusy`.
+
+Modem wykrywa dostępne funkcje przez [polecenia CLI płytki](./cli_commands.md) `get/set radio.fem.rxgain` i `get/set radio.fem.txgain`. Wzmocnieniem można sterować, jeśli polecenie `get` zwraca `> on` lub `> off`. Takie płytki działają bez zmian w KISS. Płytki z FEM sterowanym wyłącznie przez firmware płytki, np. RAK3401, nie zgłaszają tych funkcji.
+
+Zmiany wprowadzone przez KISS nie są zapisywane w ustawieniach płytki. Po restarcie obowiązuje jej stan domyślny.
+
+### Podbite wzmocnienie odbioru (SetRxBoostedGain / odpowiedź RxBoostedGain)
+
+Odpowiednik ustawienia MeshCore `radio.rxgain` dla układów SX1262, SX1268, LLCC68, LR11x0 i LR2021. Działa niezależnie od wzmocnienia odbioru zewnętrznego FEM sterowanego przez SetFemState. Płytka może obsługiwać obie funkcje, jedną z nich lub żadną.
+
+| Pole | Rozmiar | Opis |
+|------|---------|------|
+| Status | 1 bajt | 0x00 = tryb oszczędzania energii, 0x01 = tryb wzmocniony |
+
+Po obsłużeniu SetRxBoostedGain modem zwraca RxBoostedGain z faktycznym stanem odczytanym z radia. Jeśli stan różni się od żądanego, zmiana nie weszła w życie. Niektóre układy muszą przejść w tryb czuwania, aby zastosować ustawienie. Podczas nadawania pakietu albo gdy dane do hosta zalegają w kolejce, modem zwraca `TxBusy` bez zmiany ustawienia. Host może ponowić żądanie później.
+
+Przed zastosowaniem ustawienia modem przekazuje hostowi pakiet, którego odbiór już się zakończył. Pakiet odbierany w chwili zmiany może zostać utracony. Układy, których sterowniki nie obsługują tej funkcji, np. SX127x i STM32WLx, nie ustawiają bitu 3 w Capabilities i odpowiadają `Unsupported` na oba polecenia. Po uruchomieniu obowiązuje wartość określona przez flagę kompilacji `SX126X_RX_BOOSTED_GAIN`. Ustawienie nie jest zapisywane trwale, ale okresowe resety AGC go nie zmieniają.
 
 ### Statystyki (odpowiedź Stats)
 

@@ -1,4 +1,4 @@
 import createRateLimit from '../global/middlewares/rateLimit.js';
-import HttpError from '../utils/httpError.js';
+import renderError from '../utils/renderError.js';
 
-export default createRateLimit({ windowMs: 40 * 1000, limit: 52, prefix: 'mcpl-docs:ratelimit:global:', handler: (req, res) => HttpError(res, 429) });
+export default createRateLimit({ windowMs: 40 * 1000, limit: 52, prefix: 'mcpl-docs:ratelimit:global:', handler: (req, res) => renderError(res, 429) });

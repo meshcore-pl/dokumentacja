@@ -1,0 +1,7 @@
+<%- include('../includes/header.ejs', { ...meta, css: 'docs' }) %>
+
+<div id="docs-view">
+	<%- include('./_page-content.ejs') %>
+</div>
+
+<%- include('../includes/footer.ejs', { scripts: ['/js/docs.js', '/js/docs-router.js'] }) %>

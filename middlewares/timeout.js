@@ -1,4 +1,4 @@
 import createTimeout from '../global/middlewares/timeout.js';
-import HttpError from '../utils/httpError.js';
+import renderError from '../utils/renderError.js';
 
-export default () => createTimeout({ onTimeout: res => HttpError(res, 503) });
+export default () => createTimeout({ onTimeout: res => renderError(res, 503) });

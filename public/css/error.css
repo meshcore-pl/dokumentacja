@@ -11,7 +11,7 @@
 
 #error-page__code {
 	font-family: var(--font-heading);
-	font-size: 4rem;
+	font-size: 64px;
 	font-weight: 700;
 	color: var(--accent);
 	line-height: 1;

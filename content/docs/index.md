@@ -1,11 +1,10 @@
 ---
 title: Wprowadzenie
-seoTitle: Dokumentacja MeshCore po polsku | MeshCore Docs
-description: Nieoficjalna dokumentacja MeshCore po polsku - polecenia CLI, protokół Companion, format pakietów, kody QR i FAQ dotyczące sieci mesh LoRa.
-order: 0
+seoTitle: Dokumentacja techniczna MeshCore po polsku
+description: Nieoficjalna dokumentacja MeshCore po polsku - polecenia CLI, komunikacja z companionem, format pakietów, kody QR i FAQ dotyczące sieci mesh LoRa.
 sourceUrl: https://docs.meshcore.io
 createdAt: 1.11.2026
-updatedAt: 22.11.2026
+updatedAt: 3.12.2026
 ---
 
 # Wprowadzenie
@@ -23,7 +22,8 @@ Używamy nazw z [Podstawowych pojęć MeshCore Polska](https://meshcorepolska.or
 ## Zacznij tutaj
 - [FAQ](./faq.md) - najczęściej zadawane pytania
 - [Polecenia CLI](./cli_commands.md) - sterowanie urządzeniem z poziomu linii poleceń
-- [Protokół Companion](./companion_protocol.md) - komunikacja z urządzeniami przez BLE, USB lub TCP
+- [CLI companiona](./companion_cli.md) - lokalna i zdalna konfiguracja companiona z wiersza poleceń
+- [Komunikacja z companionem](./companion_protocol.md) - protokół używany przez BLE, USB lub TCP
 - [Format pakietu](./packet_format.md) - struktura pakietów przesyłanych w sieci mesh
 - [Kody QR](./qr_codes.md) - udostępnianie kanałów i kontaktów
 - [Presety radiowe](./radio_presets.md) - gotowe ustawienia radia i API konfiguracji

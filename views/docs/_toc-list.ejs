@@ -1,0 +1,5 @@
+<ul class="docs-toc__list">
+	<% page.toc.forEach(item => { %>
+	<li><a href="#<%= item.id %>"<%- item.level === 3 ? ' class="docs-toc__link--h3"' : '' %>><%= item.text %></a></li>
+	<% }) %>
+</ul>

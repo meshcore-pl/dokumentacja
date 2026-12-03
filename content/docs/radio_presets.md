@@ -1,7 +1,6 @@
 ---
 title: Presety radiowe
-description: Presety radiowe MeshCore: gotowe zestawy parametrów LoRa, pobieranie konfiguracji z API, format odpowiedzi JSON oraz zasady zgłaszania nowych ustawień.
-order: 12
+description: Poznaj presety radiowe MeshCore, format odpowiedzi JSON i zasady zgłaszania nowych ustawień. Sprawdź, jak pobrać z API gotowe zestawy parametrów LoRa.
 sourceUrl: https://docs.meshcore.io/radio_presets
 createdAt: 10.11.2026
 ---

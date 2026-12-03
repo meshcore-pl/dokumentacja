@@ -4,7 +4,7 @@ Spolszczona dokumentacja [MeshCore](https://github.com/meshcore-dev/MeshCore) - 
 Źródło oryginału: https://github.com/meshcore-dev/MeshCore/tree/main/docs
 
 ## Stos technologiczny
-Node.js + Express, treść w Markdown (`docs/`) renderowana przez `marked` + `frontmatter-md`, widoki EJS.
+Node.js + Express, treść w Markdown (`content/docs/`) renderowana przez `marked` + `frontmatter-md`, widoki EJS.
 
 ## Wymagania
 - Node.js >= 26.0.0
@@ -30,12 +30,15 @@ Domyślnie serwer nasłuchuje na porcie z `.env` (`PORT=8080`), pod adresem `DOM
 
 ### Struktura projektu
 ```
-docs/          treść dokumentacji (pliki .md z frontmatterem)
-routes/        trasy Express
+content/       rejestr grup i stron (docs.js) oraz treść w Markdown (docs/)
+routes/        trasy Express (Web.js, Api.js)
+controllers/   obsługa żądań
+services/      Markdown, dane dokumentacji, service worker
 views/         szablony EJS
-middlewares/   logger, rate limit, timeout
+middlewares/   rate limit, timeout
 utils/         funkcje pomocnicze
 public/        statyczne zasoby (CSS, JS, logo)
+global/        submoduł współdzielony z innymi serwisami MeshCore
 ```
 
 ## Zgłaszanie błędów

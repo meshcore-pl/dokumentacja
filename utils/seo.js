@@ -1,9 +1,21 @@
 import { createSeo, ORGANIZATIONS } from '../global/utils/seo.js';
+import { toStandaloneHtml } from './html.js';
 
-const site = { name: 'MeshCore Docs', description: 'Nieoficjalna dokumentacja MeshCore po polsku.' };
+export const SITE_NAME = 'Dokumentacja MeshCore Polska';
+const site = { name: SITE_NAME, description: 'Nieoficjalna dokumentacja MeshCore po polsku.' };
 const ORIGINAL_AUTHOR = { '@type': 'Organization', name: 'MeshCore', url: 'https://meshcore.io' };
 
-export default (domain, { title, description, canonical, noindex, breadcrumbs, articleTitle, datePublished, dateModified, sourceUrl }) => createSeo({
+const standaloneFaqs = new WeakMap();
+const toStandaloneFaq = (faq, baseUrl) => {
+	let cached = standaloneFaqs.get(faq);
+	if (!cached) {
+		cached = faq.map(({ question, answerHtml }) => ({ question, answerHtml: toStandaloneHtml(answerHtml, baseUrl) }));
+		standaloneFaqs.set(faq, cached);
+	}
+	return cached;
+};
+
+export default (domain, { title, description, canonical, noindex, breadcrumbs, faq, articleTitle, articleSection, datePublished, dateModified, sourceUrl }) => createSeo({
 	domain,
 	organization: ORGANIZATIONS.pl,
 	site,
@@ -12,8 +24,10 @@ export default (domain, { title, description, canonical, noindex, breadcrumbs, a
 	canonical,
 	noindex,
 	breadcrumbs,
+	faq: faq && toStandaloneFaq(faq, `${domain}${canonical}`),
 	article: datePublished ? {
 		title: articleTitle,
+		section: articleSection,
 		datePublished,
 		dateModified,
 		sourceUrl,

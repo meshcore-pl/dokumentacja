@@ -1,0 +1,64 @@
+<div id="docs-layout" class="<%= page.toc.length > 1 ? '' : 'docs-layout--no-toc' %>">
+	<aside id="docs-sidebar">
+		<div id="docs-sidebar__inner">
+			<nav id="docs-nav" aria-label="Strony dokumentacji">
+				<% groups.forEach((group, index) => { %>
+				<div role="group" aria-labelledby="docs-nav-group-<%= index %>">
+					<h2 class="docs-nav__group-title" id="docs-nav-group-<%= index %>"><%= group.title %></h2>
+					<ul>
+						<% group.pages.forEach(p => { %>
+						<li><a href="<%= p.url %>"<%- p === page ? ' class="active" aria-current="page"' : '' %>><%= p.navTitle %></a></li>
+						<% }) %>
+					</ul>
+				</div>
+				<% }) %>
+			</nav>
+			<% if (page.toc.length > 1) { %>
+			<div id="docs-sidebar__toc">
+				<p class="docs-toc__title">Na tej stronie</p>
+				<%- include('./_toc-list.ejs') %>
+			</div>
+			<% } %>
+
+			<nav id="docs-site-nav" aria-label="Narzędzia i portal MeshCore Polska">
+				<%- include('../includes/site-nav-links') %>
+			</nav>
+		</div>
+	</aside>
+	<div id="sidebar-backdrop"></div>
+
+	<main id="docs-content" tabindex="-1">
+		<div class="prose">
+			<%- page.html %>
+		</div>
+
+		<div id="docs-footer">
+			<nav id="docs-pagination" aria-label="Nawigacja stron">
+				<% if (page.prev) { %>
+				<a href="<%= page.prev.url %>" class="docs-pagination__link docs-pagination__link--prev">
+					<span>&larr; Poprzednia</span>
+					<strong><%= page.prev.title %></strong>
+				</a>
+				<% } else { %><span></span><% } %>
+
+				<% if (page.next) { %>
+				<a href="<%= page.next.url %>" class="docs-pagination__link docs-pagination__link--next">
+					<span>Następna &rarr;</span>
+					<strong><%= page.next.title %></strong>
+				</a>
+				<% } else { %><span></span><% } %>
+			</nav>
+
+			<% if (page.updatedAt) { %><p id="docs-meta">Ostatnia aktualizacja: <%= page.updatedAt %></p><% } %>
+		</div>
+	</main>
+
+	<% if (page.toc.length > 1) { %>
+	<nav id="docs-toc" aria-label="Na tej stronie">
+		<div id="docs-toc__inner">
+			<p class="docs-toc__title">Na tej stronie</p>
+			<%- include('./_toc-list.ejs') %>
+		</div>
+	</nav>
+	<% } %>
+</div>

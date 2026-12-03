@@ -1,7 +1,6 @@
 ---
 title: Format pakietu
-description: Poznaj format pakietu protokołu MeshCore: strukturę nagłówka, typy trasowania, kodowanie długości ścieżki oraz oznaczenia typów i wersji payloadu.
-order: 6
+description: Poznaj format pakietu MeshCore, strukturę nagłówka, typy trasowania, kodowanie długości ścieżki oraz oznaczenia typów i wersji payloadu.
 sourceUrl: https://docs.meshcore.io/packet_format
 createdAt: 22.08.2026
 updatedAt: 10.11.2026

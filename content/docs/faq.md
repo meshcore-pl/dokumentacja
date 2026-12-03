@@ -1,7 +1,6 @@
 ---
 title: FAQ
-description: Odpowiedzi na najczęstsze pytania o MeshCore: pierwsza konfiguracja urządzeń, administracja serwerem, obsługa T-Deck i rozwiązywanie problemów z siecią.
-order: 1
+description: Odpowiedzi na najczęstsze pytania o pierwszą konfigurację urządzeń MeshCore, administrację serwerem, obsługę T-Deck i rozwiązywanie problemów z siecią.
 sourceUrl: https://docs.meshcore.io/faq
 createdAt: 22.08.2026
 updatedAt: 22.11.2026
@@ -228,7 +227,7 @@ Repeaterem lub room serwerem można zarządzać, korzystając z jednej z poniżs
 
 - Podłącz urządzenie przez USB i otwórz <https://config.meshcore.io>. W interfejsie webowym ustawisz nazwę, parametry radia, lokalizację i hasła.
 
-![image](https://github.com/user-attachments/assets/2a9d9894-e34d-4dbe-b57c-fc3c250a2d34)
+![Konfiguracja repeatera przez USB w interfejsie webowym](/images/faq/repeater-usb-setup.png)
 
 - Podłącz urządzenie przez USB, otwórz <https://flasher.meshcore.io> w Chrome i wybierz `Console`.
 

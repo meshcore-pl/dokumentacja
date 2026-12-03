@@ -1,4 +1,5 @@
 import { marked } from 'marked';
+import { escapeXml } from '../global/utils/sitemap.js';
 
 const DIACRITICS = { ą: 'a', ć: 'c', ę: 'e', ł: 'l', ń: 'n', ó: 'o', ś: 's', ź: 'z', ż: 'z' };
 const slugify = text => text.toLowerCase()
@@ -20,7 +21,7 @@ const toPlainText = tokens => tokens
 	.map(t => (t.tokens ? toPlainText(t.tokens) : PLAIN_TOKEN_TYPES.has(t.type) ? t.text : ''))
 	.join('');
 
-const TOC_LABEL_RE = /\s*\{toc:\s*([^}]+)\}\s*$/;
+const TOC_LABEL_RE = /\s*\{toc:\s*([^}]+)}\s*$/;
 const tocLabels = new WeakMap();
 const plainTexts = new WeakMap();
 const headingIds = new WeakMap();
@@ -46,22 +47,21 @@ const assignHeadingIds = tokens => {
 		headingIds.set(t, count === 0 ? base : `${base}-${count + 1}`);
 	});
 };
-const getHeadingId = token => headingIds.get(token) || slugify(toPlainText(token.tokens));
-const getTocLabel = token => tocLabels.get(token) || plainTexts.get(token) || toPlainText(token.tokens);
+const getPlainText = token => plainTexts.get(token) ?? toPlainText(token.tokens).trim();
+const getHeadingId = token => headingIds.get(token) || slugify(getPlainText(token));
+const getTocLabel = token => tocLabels.get(token) || getPlainText(token);
 
 const MD_LINK_RE = /^\.?\/?([\w-]+)\.md(#.*)?$/;
 const OWN_ORIGIN_RE = /^https?:\/\/(www\.)?docs\.meshcorepolska\.org(\/|$)/i;
 const FAMILY_RE = /^https?:\/\/([a-z0-9-]+\.)*(meshcorepolska\.org|meshcore\.io|sefinek\.net|meshcoreprofiles\.com)(\/|$)/i;
 
-// Buduje renderer marked, który potrafi zamienić wewnętrzne linki `./plik.md`
-// na docelowe slugi stron tej dokumentacji (resolveSlug(stem) -> slug | undefined).
 const createRenderer = resolveSlug => {
 	const renderer = new marked.Renderer();
 
 	renderer.heading = token => {
 		const id = getHeadingId(token);
 		const content = renderer.parser.parseInline(token.tokens);
-		return `<h${token.depth} id="${id}">${content}<a class="heading-anchor" href="#${id}" aria-label="Link do tej sekcji"></a></h${token.depth}>\n`;
+		return `<h${token.depth} id="${id}">${content}<a class="heading-anchor" href="#${id}" aria-label="Link do sekcji: ${escapeXml(getPlainText(token))}"></a></h${token.depth}>\n`;
 	};
 
 	const baseLink = renderer.link.bind(renderer);
@@ -93,11 +93,11 @@ const createRenderer = resolveSlug => {
 	return renderer;
 };
 
-const parseDMYDate = str => {
-	if (!str) return null;
-	const [day, month, year] = str.split('.').map(Number);
+const parseDMYDate = (str, field) => {
+	const [day, month, year] = String(str).split('.').map(Number);
 	const date = new Date(Date.UTC(year, month - 1, day));
-	return Number.isNaN(date.getTime()) ? null : date;
+	if (Number.isNaN(date.getTime())) throw new Error(`${field}: nieprawidłowa data "${str}" (oczekiwany format DD.MM.RRRR)`);
+	return date;
 };
 
-export { marked, slugify, assignHeadingIds, getHeadingId, getTocLabel, createRenderer, parseDMYDate };
+export { marked, assignHeadingIds, getHeadingId, getTocLabel, getPlainText, createRenderer, parseDMYDate };

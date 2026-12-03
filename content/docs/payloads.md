@@ -1,7 +1,6 @@
 ---
 title: Format payloadu
-description: Dokumentacja payloadów protokołu MeshCore: struktury advertów, wiadomości tekstowych, żądań, odpowiedzi, telemetrii oraz danych grupowych i kontrolnych.
-order: 7
+description: Poznaj struktury payloadów MeshCore dla advertów, wiadomości tekstowych, żądań, odpowiedzi, telemetrii oraz danych grupowych i kontrolnych.
 sourceUrl: https://docs.meshcore.io/payloads
 createdAt: 22.08.2026
 updatedAt: 10.11.2026
@@ -61,7 +60,7 @@ Ten rodzaj payloadu informuje odbiorców o istnieniu węzła i przekazuje o nim 
 | `0x01`  | is chat node   | advert dotyczy węzła czatu          |
 | `0x02`  | is repeater    | advert dotyczy repeatera            |
 | `0x03`  | is room server | advert dotyczy room serwera         |
-| `0x04`  | is sensor      | advert dotyczy serwera czujników    |
+| `0x04`  | is sensor      | advert dotyczy czujnika             |
 | `0x10`  | has location   | appdata zawiera informacje lat/long |
 | `0x20`  | has feature 1  | zarezerwowane na przyszłość         |
 | `0x40`  | has feature 2  | zarezerwowane na przyszłość         |

@@ -8,14 +8,13 @@ import pkg from './package.json' with { type: 'json' };
 import timeout from './middlewares/timeout.js';
 import logger from './global/middlewares/morgan.js';
 import limiter from './middlewares/ratelimit.js';
-import HttpError from './utils/httpError.js';
+import renderError from './utils/renderError.js';
 import noindex from './global/middlewares/noindex.js';
-import buildSeo from './utils/seo.js';
+import buildSeo, { SITE_NAME } from './utils/seo.js';
 
 // Routes
-import ServiceWorkerRouter from './routes/ServiceWorker.js';
-import SitemapRouter from './routes/Sitemap.js';
-import IndexRouter from './routes/Index.js';
+import ApiRouter from './routes/Api.js';
+import WebRouter from './routes/Web.js';
 
 const { version } = pkg;
 const { DOMAIN, NODE_ENV, PORT, CDN_SEFINEK_URL } = process.env;
@@ -31,6 +30,7 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(import.meta.dirname, 'views'));
 app.locals.domain = `${DOMAIN}${isProd ? '' : `:${PORT}`}`;
 app.locals.buildSeo = buildSeo;
+app.locals.siteName = SITE_NAME;
 app.locals.cdn = CDN_SEFINEK_URL;
 app.locals.version = version;
 
@@ -57,17 +57,16 @@ app.use(timeout());
 
 
 // Routes
-app.use(ServiceWorkerRouter);
-app.use(SitemapRouter);
-app.use(IndexRouter);
+app.use('/api/v1', ApiRouter);
+app.use(WebRouter);
 
 
 // Error handling
-app.use((req, res) => HttpError(res, 404));
+app.use((req, res) => renderError(res, 404));
 app.use((err, req, res, next) => {
 	if (res.headersSent) return next(err);
 	const status = err.status >= 400 && err.status < 600 ? err.status : 500;
-	HttpError(res, status, status >= 500 ? err : null);
+	renderError(res, status, status >= 500 ? err : null);
 });
 
 

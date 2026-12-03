@@ -1,3 +1,5 @@
+import { sendError } from './apiResponse.js';
+
 const MESSAGES = {
 	400: 'Nieprawidłowe żądanie.',
 	404: 'Nie znaleziono strony. Wróć na stronę główną.',
@@ -9,8 +11,8 @@ const MESSAGES = {
 export default (res, status, err) => {
 	if (err) console.error(err);
 
-	res.status(status).render('error.ejs', {
-		status,
-		message: MESSAGES[status] || 'Wystąpił błąd.',
-	});
+	const message = MESSAGES[status] || 'Wystąpił błąd.';
+	if (res.req.originalUrl.startsWith('/api/')) return sendError(res, status, message);
+
+	res.status(status).render('error.ejs', { status, message });
 };

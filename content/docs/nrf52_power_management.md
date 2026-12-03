@@ -1,7 +1,6 @@
 ---
 title: Zarządzanie zasilaniem nRF52
-description: Zarządzanie zasilaniem nRF52 w MeshCore: ochrona baterii, wybudzanie na podstawie napięcia, przyczyny wyłączenia, obsługiwane płytki i polecenia CLI.
-order: 10
+description: Sprawdź, jak MeshCore na nRF52 chroni baterię i wybudza urządzenie na podstawie napięcia. Poznaj przyczyny wyłączenia, obsługiwane płytki i polecenia CLI.
 sourceUrl: https://docs.meshcore.io/nrf52_power_management
 createdAt: 22.08.2026
 updatedAt: 10.11.2026

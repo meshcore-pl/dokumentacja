@@ -1,13 +1,12 @@
 ---
-title: Protokół Companion
-description: Dokumentacja protokołu Companion w MeshCore: komunikacja przez Bluetooth Low Energy (BLE), formaty poleceń i odpowiedzi oraz obsługa zdarzeń urządzenia.
-order: 4
+title: Protokół komunikacji z companionem
+description: Protokół komunikacji z companionem MeshCore przez BLE, USB lub TCP. Formaty poleceń i odpowiedzi oraz obsługa zdarzeń urządzenia.
 sourceUrl: https://docs.meshcore.io/companion_protocol
 createdAt: 22.08.2026
 updatedAt: 10.11.2026
 ---
 
-# Protokół Companion
+# Protokół komunikacji z companionem <span id="protokol-companion"></span>
 
 - **Data podana w oryginale**: 2026-03-08
 - **Wersja protokołu**: Firmware Companion v1.12.0+

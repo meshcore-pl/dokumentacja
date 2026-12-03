@@ -1,15 +1,15 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { getState } from '../../utils/docs.js';
+import getDocs from '../docs.js';
 
 const PUBLIC_DIR = path.join(import.meta.dirname, '../../public');
 const TEMPLATE_PATH = path.join(import.meta.dirname, 'worker.js');
-const PRECACHE_DIRS = ['css', 'js', 'logo'];
+const PRECACHE_DIRS = ['css', 'images', 'js', 'logo'];
 const EXTRA_FILES = ['favicon.ico', 'icons.svg', 'manifest.webmanifest'];
 const EXCLUDED_RE = /\.(map|md|txt)$|(^|\/)LICENSE[^/]*$|\.LICENSE$/;
 
-const ENDPOINTS = { serviceWorker: '/service-worker.js', search: '/api/search', offline: '/offline' };
+const ENDPOINTS = { serviceWorker: '/service-worker.js', search: '/api/v1/docs/search-index', offline: '/offline' };
 const OFFLINE_HEADER = 'X-Offline-Precache';
 const CDN = process.env.CDN_SEFINEK_URL;
 const EXTERNAL_PRECACHE = [
@@ -52,11 +52,11 @@ const collectAssets = async () => {
 };
 
 const collectPages = () => {
-	const pages = getState().navPages;
+	const { pages } = getDocs();
 	const hash = crypto.createHash('sha1');
-	for (const page of pages) hash.update(`${page.slug}\n${page.title}\n${page.html}\n`);
+	for (const page of pages) hash.update(`${page.url}\n${page.title}\n${page.navTitle}\n${page.html}\n`);
 
-	return { paths: pages.map(page => page.slug ? `/${page.slug}` : '/'), hash: hash.digest('hex') };
+	return { paths: pages.map(page => page.url), hash: hash.digest('hex') };
 };
 
 const build = async () => {

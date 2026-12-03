@@ -1,15 +1,16 @@
 ---
 title: Polecenia CLI
-description: Polecenia CLI MeshCore dla repeaterów, room serwerów i sensorów. Poznaj składnię komend, konfigurację radia, zarządzanie urządzeniem i diagnostykę sieci.
-order: 2
+description: Polecenia CLI MeshCore dla repeaterów, room serwerów i czujników. Poznaj składnię komend, konfigurację radia, zarządzanie urządzeniem i diagnostykę sieci.
 sourceUrl: https://docs.meshcore.io/cli_commands
 createdAt: 22.08.2026
-updatedAt: 10.11.2026
+updatedAt: 3.12.2026
 ---
 
 # Polecenia CLI
 
 Ten dokument zawiera listę poleceń CLI dostępnych dla repeaterów, room serwerów i czujników MeshCore.
+
+Polecenia dla companiona opisuje strona [CLI companiona](./companion_cli.md).
 
 Dostępność poleceń i wartości domyślne zależą od roli urządzenia oraz opcji kompilacji. Zakres przyjmowany przez CLI nie oznacza, że każdy układ radiowy obsłuży wszystkie te wartości.
 
@@ -17,6 +18,7 @@ Dostępność poleceń i wartości domyślne zależą od roli urządzenia oraz o
 
 - [Operacyjne](#operacyjne)
 - [Sąsiedzi](#sasiedzi-tylko-repeater)
+- [Wiadomości](#wiadomosci-tylko-room-serwer)
 - [Statystyki](#statystyki)
 - [Logowanie](#logowanie)
 - [Informacje](#informacje)
@@ -140,6 +142,19 @@ Zegar jest aktualizowany tylko wtedy, gdy odebrany czas jest późniejszy od bie
 
 ---
 
+## Wiadomości (tylko room serwer)
+
+### Opublikowanie wiadomości jako room serwer
+**Użycie:**
+- `room.post <message>`
+
+**Parametry:**
+- `message`: treść wiadomości
+
+**Uwaga:** room serwer zapisuje wiadomość i wysyła ją zalogowanym klientom tak samo jak wiadomość od klienta. Jako autor widnieje room serwer.
+
+---
+
 ## Statystyki
 
 ### Wyczyszczenie statystyk
@@ -152,6 +167,18 @@ Zegar jest aktualizowany tylko wtedy, gdy odebrany czas jest późniejszy od bie
 - `stats-core`
 
 **Tylko przez port szeregowy:** Tak
+
+**Format odpowiedzi:** `{"battery_mv":<mV>,"uptime_secs":<secs>,"errors":<flags>,"queue_len":<count>}`
+
+Pole `errors` jest maską bitową wyświetlaną w aplikacji w statusie repeatera jako flagi debugowania.
+
+| Wartość | Flaga | Znaczenie |
+|---------|-------|-----------|
+| 1 | `ERR_EVENT_FULL` | Nie udało się wysłać pakietu, ponieważ pula pamięci była pełna. |
+| 2 | `ERR_EVENT_CAD_TIMEOUT` | Po 4 sekundach oczekiwania na wolny kanał pakiet wysłano mimo zajętości kanału. |
+| 4 | `ERR_EVENT_STARTRX_TIMEOUT` | Radio pozostawało poza trybem odbioru przez ponad 8 sekund. |
+
+Flagi pozostają ustawione do restartu węzła lub wykonania `clear stats`.
 
 ---
 
@@ -226,6 +253,8 @@ Zegar jest aktualizowany tylko wtedy, gdy odebrany czas jest późniejszy od bie
 
 **Uwaga:** wymaga restartu, aby zmiana zaczęła obowiązywać
 
+Dobierz parametry zgodnie z instrukcją urządzenia. **Zbyt wysokie lub zbyt niskie wartości mogą naruszać lokalne przepisy.**
+
 ---
 
 #### Podgląd lub zmiana mocy nadawania tego węzła
@@ -255,6 +284,8 @@ Zegar jest aktualizowany tylko wtedy, gdy odebrany czas jest późniejszy od bie
 - `cr`: współczynnik kodowania (5-8)
 - `timeout_mins`: czas trwania w minutach (musi być > 0)
 
+Dobierz parametry zgodnie z instrukcją urządzenia. **Zbyt wysokie lub zbyt niskie wartości mogą naruszać lokalne przepisy.**
+
 **Uwaga:** to ustawienie jest tymczasowe i zostanie usunięte po restarcie
 
 ---
@@ -262,19 +293,14 @@ Zegar jest aktualizowany tylko wtedy, gdy odebrany czas jest późniejszy od bie
 #### Podgląd lub zmiana częstotliwości tego węzła
 **Użycie:**
 - `get freq`
-- `set freq <frequency>`
-
-**Parametry:**
-- `frequency`: częstotliwość w MHz
 
 **Domyślnie:** `869.618`
 
-**Uwaga:** wymaga restartu, aby zmiana zaczęła obowiązywać
-**Tylko przez port szeregowy:** `set freq <frequency>`
+Do zmiany częstotliwości użyj [`set radio <freq>,<bw>,<sf>,<cr>`](#podglad-lub-zmiana-parametrow-radiowych-tego-wezla) i uruchom węzeł ponownie. W oryginale wymieniono też `set freq <frequency>`, którego ta wersja firmware nie obsługuje.
 
 ---
 
-#### Podgląd lub zmiana trybu wzmocnionego wzmocnienia odbioru (rx boosted gain) tego węzła (SX12xx i LR1110, v1.14.1+)
+#### Podgląd lub zmiana trybu podbitego wzmocnienia odbioru (rx boosted gain) tego węzła (SX12xx i LR1110, v1.14.1+) <span id="podglad-lub-zmiana-trybu-wzmocnionego-wzmocnienia-odbioru-rx-boosted-gain-tego-wezla-sx12xx-i-lr1110-v1141"></span>
 **Użycie:**
 - `get radio.rxgain`
 - `set radio.rxgain <state>`
@@ -405,9 +431,24 @@ Zegar jest aktualizowany tylko wtedy, gdy odebrany czas jest późniejszy od bie
 **Parametry:**
 - `password`: hasło gościa
 
-**Ustawiane flagą kompilacji:** `ROOM_PASSWORD` (tylko Room serwer)
+**Ustawiane flagą kompilacji:** `ROOM_PASSWORD` (tylko room serwer)
 
-**Domyślnie:** zależy od wariantu firmware. Standardowe warianty Room serwer używają `hello`; w repeaterze pole jest domyślnie puste.
+**Domyślnie:** zależy od wariantu firmware. Standardowe warianty room serwera używają `hello`. W repeaterze pole jest domyślnie puste.
+
+---
+
+#### Podgląd lub zmiana hasła dostępu tylko do odczytu
+**Użycie:**
+- `get ro.password`
+- `set ro.password <password>`
+- `set ro.password` (usuwa hasło)
+
+**Parametry:**
+- `password`: hasło dostępu tylko do odczytu, różne od haseł administratora i gościa
+
+**Domyślnie:** puste (logowanie tym hasłem jest wyłączone)
+
+**Uwaga:** dotyczy repeaterów i czujników. Logowanie tym hasłem daje dostęp tylko do odczytu, w tym do pełnej telemetrii i subskrypcji. Firmware przechowuje wpisy tych klientów w pamięci RAM bez trwałego zapisu ACL, więc zmiana hasła odbiera dotychczasowy dostęp po następnym restarcie. Czujnik nie udostępnia tym klientom lokalizacji. Puste hasło gościa w ustawieniach czujnika wyłącza logowanie gości.
 
 ---
 
@@ -548,7 +589,7 @@ Zegar jest aktualizowany tylko wtedy, gdy odebrany czas jest późniejszy od bie
 **Parametry:**
 - `value`: współczynnik opóźnienia transmisji bezpośredniej (0-2)
 
-**Domyślnie:** `0.3` (Repeater), `0.2` (Room serwer i Sensor)
+**Domyślnie:** `0.3` (repeater), `0.2` (room serwer i czujnik)
 
 **Uwaga:** to samo losowe okno unikania kolizji co `txdelay`, ale zastosowane do ruchu bezpośredniego (nie-flood, trasowanego). Wartość domyślna jest niższa, ponieważ pakiety bezpośrednie są adresowane do konkretnego następnego hopa, więc dużo mniej węzłów konkuruje o ich retransmisję.
 
@@ -585,6 +626,8 @@ Zegar jest aktualizowany tylko wtedy, gdy odebrany czas jest późniejszy od bie
 - `set dutycycle 1` - duty cycle 1%
 
 > **Uwaga:** dodane w firmware v1.15.0
+
+Dobierz limit zgodnie z instrukcją urządzenia. **Zbyt wysoka wartość może naruszać lokalne przepisy.**
 
 ---
 
@@ -665,7 +708,7 @@ Przed nadawaniem radio sprawdza, czy kanał jest zajęty. Jeśli wykryje aktywno
 **Parametry:**
 - `hours`: interwał od 3 do 168 godzin; `0` wyłącza automatyczne adverty do wszystkich
 
-**Domyślnie:** `47` godzin (Repeater i Room serwer), `0`, czyli wyłączone (Sensor)
+**Domyślnie:** `47` godzin (repeater i room serwer), `0`, czyli wyłączone (czujnik)
 
 ---
 
@@ -947,9 +990,16 @@ Aby zablokować taki ruch, użyj `region denyf *`. Flagi regionów nazwanych ust
 
 ### GPS (gdy obsługa GPS jest wkompilowana)
 
-#### Podgląd lub zmiana stanu GPS
+#### Podgląd stanu GPS <span id="podglad-lub-zmiana-stanu-gps"></span>
 **Użycie:**
 - `gps`
+
+**Uwaga:** polecenie pokazuje ustawiony stan GPS, aktywność odbiornika, tryb pracy oraz informacje o ostatniej ustalonej pozycji, w tym liczbę satelitów i czas od jej uzyskania. W trybie okresowym `waiting` oznacza, że odbiornik jest wyłączony między próbami, a ostatnia pozycja pozostaje dostępna. `off(hw)` oznacza, że sprzętowy przełącznik GPS jest wyłączony.
+
+---
+
+#### Zmiana stanu GPS
+**Użycie:**
 - `gps <state>`
 
 **Parametry:**
@@ -957,15 +1007,98 @@ Aby zablokować taki ruch, użyj `region denyf *`. Flagi regionów nazwanych ust
 
 **Domyślnie:** `off`
 
-**Uwaga:** format wyjścia:
-- `off`, gdy sprzęt GPS jest wyłączony
-- `on, {active|deactivated}, {fix|no fix}, {sat count} sats`, gdy sprzęt GPS jest włączony
+---
+
+#### Podgląd lub zmiana okresu ustalania pozycji GPS
+**Użycie:**
+- `gps period`
+- `gps period <value>`
+
+**Parametry:**
+- `value`: okres między próbami lub `0` dla ciągłego śledzenia. Przyrostki `s`, `m`, `h` i `d` oznaczają odpowiednio sekundy, minuty, godziny i dni. Bez przyrostka wartość jest podawana w sekundach.
+
+**Uwaga:** w trybie okresowym odbiornik kończy próbę po uzyskaniu prawidłowej pozycji i wznawia pracę po ustawionym okresie. Bez pozycji próba kończy się po 5 minutach (`GPS_PERIODIC_ACQUISITION_TIMEOUT_MS`). Do pierwszej prawidłowej pozycji od uruchomienia obowiązuje limit z `gps firstfix`.
+
+---
+
+#### Podgląd lub zmiana limitu czasu na pierwszą pozycję GPS
+**Użycie:**
+- `gps firstfix`
+- `gps firstfix <value>`
+
+**Parametry:**
+- `value`: czas do `1d` lub `0` bez limitu. Dostępne przyrostki to `s`, `m`, `h` i `d`. Bez przyrostka wartość jest podawana w sekundach.
+
+**Domyślnie:** `1h` (`GPS_FIRST_FIX_TIMEOUT_MS`)
+
+**Uwaga:** limit obowiązuje w trybie okresowym do pierwszej prawidłowej pozycji od uruchomienia. Zimny start przy słabej widoczności nieba może potrwać znacznie dłużej niż zwykłe 5 minut. Po upływie limitu GPS usypia na ustawiony okres i ponawia próbę. Wartość jest zapisywana razem z ustawieniami GPS.
+
+---
+
+#### Podgląd ostatniej pozycji GPS
+**Użycie:**
+- `gps fix`
+
+**Odpowiedź:**
+- `> Fix (n sat): <lat>, <lon>` - odbiornik ma aktualną pozycję.
+- `> Fix <age> ago (n sat)[, acq <time>]: <lat>, <lon>` - ostatnia prawidłowa pozycja. Pole `acq` pojawia się tylko podczas pracy odbiornika i wskazuje, od jak dawna trwa bieżąca próba.
+- `> No fix[, acq <time>]` - od uruchomienia węzła nie ustalono prawidłowej pozycji.
+
+Czas jest podawany z przyrostkiem `s`, `m` lub `h`.
 
 ---
 
 #### Synchronizacja zegara tego węzła z czasem GPS
 **Użycie:**
 - `gps sync`
+
+---
+
+#### Ustalenie pozycji GPS na żądanie
+**Użycie:**
+- `gps once`
+- `gps once -s`
+
+**Parametry:**
+- `-s`: dodatkowo synchronizuje zegar węzła z czasem GPS, tak jak `gps sync`.
+
+**Uwaga:** natychmiast rozpoczyna próbę ustalenia pozycji. Jeśli GPS był wyłączony, odbiornik włącza się na czas próby i wyłącza po uzyskaniu prawidłowej pozycji.
+
+**Odpowiedź:** `OK - turning on and acquiring` (GPS był wyłączony), `OK - waking gps` (odbiornik był uśpiony w trybie okresowym) lub `OK - gps already on`. Polecenie może też zwrócić `Error, gps hw switch off` (wyłączony sprzętowy przełącznik) lub `Error, gps once not supported` (brak obsługi).
+
+---
+
+#### Statystyki czasu do pierwszej pozycji GPS
+**Użycie:**
+- `gps fix_stats`
+
+**Odpowiedź:** `> ttf:<last>/<max> ok:<n> miss:<n>`. `ttf` podaje ostatni i najdłuższy czas od włączenia odbiornika do uzyskania prawidłowej pozycji. `ok` i `miss` oznaczają liczbę kolejnych uruchomień odbiornika odpowiednio z pozycją i bez niej.
+
+---
+
+#### Diagnostyka GPS
+**Użycie:**
+- `gps diag`
+
+---
+
+#### Ochrona przed fałszowaniem sygnału GPS (kompilacja z `GPS_GUARD`)
+
+Ochrona obejmuje szeregowe odbiorniki NMEA (`MicroNMEALocationProvider`). Odczyt staje się ostatnią pozycją używaną przez węzeł, telemetrię i adverty dopiero po spełnieniu wszystkich warunków:
+
+- Co najmniej `GPS_GUARD_MIN_SATS` satelitów i HDOP ≤ `GPS_GUARD_MAX_HDOP10`/10.
+- Pozycja mieści się w opcjonalnym obszarze ustawionym przy kompilacji (`GPS_GUARD_LAT_MIN/MAX`, `GPS_GUARD_LON_MIN/MAX`) oraz w promieniu od ustawionych współrzędnych `lat` i `lon`, jeśli włączono to ograniczenie.
+- Zmiana pozycji nie przekracza prędkości `GPS_GUARD_MAX_SPEED_KMH`.
+- `GPS_GUARD_STABLE_FIXES` kolejnych odczytów potwierdza pozycję.
+
+Zegar przyjmuje czas z GPS tylko przy aktualnej zweryfikowanej pozycji i tylko wtedy, gdy czas nie jest wcześniejszy niż data kompilacji firmware. Gdy zegar wskazuje datę między datą kompilacji a upływem 10 lat od niej, różnica przy pierwszej synchronizacji musi mieścić się w granicy `GPS_GUARD_TIME_MAX_STEP` sekund. Przy kolejnych synchronizacjach stosowany jest limit dryfu zegara (`GPS_GUARD_TIME_DRIFT_BASE` s + `GPS_GUARD_TIME_DRIFT_PPM`). Ręczne ustawienie zegara (`time`, `clock sync`) resetuje punkt odniesienia. Jeśli zegar wskazuje datę poza tym przedziałem, koryguje go pierwszy zaufany odczyt.
+
+**Użycie:**
+- `gps guard` - stan ochrony, np. `> ok 7sat time ok +1s`, `> rej region time rej nofix` lub `> ok 7sat time wait` (ostatnia kontrola się powiodła, ale bieżący zaufany odczyt jest niedostępny, np. podczas uśpienia). `... ALERT gps-clk +3600s 75m` oznacza, że różnica między czasem z zaufanego odczytu a zegarem utrzymuje się przez `GPS_GUARD_ALERT_MIN` minut.
+- `gps guard on`, `gps guard off` - włącza lub wyłącza ochronę. Wartość jest zapisywana, domyślnie `on`. Po wyłączeniu węzeł akceptuje każdy odczyt pozycji i czasu GPS, a `gps guard` pokazuje `off`.
+- `gps guard accept` - podczas aktywnego alertu potwierdza czas GPS i ustawia według niego zegar.
+- `gps fence`, `gps fence <metres>` - odczytuje lub ustawia promień wokół skonfigurowanych `lat` i `lon`. `0` wyłącza ograniczenie. Domyślna wartość to `GPS_GUARD_FENCE_M` (1000 m). Ustawiona wartość jest zapisywana.
+- `gps ref` - pokazuje pozycję odniesienia ustawianą przez `set lat`, `set lon` i `gps setloc`.
 
 ---
 
@@ -977,6 +1110,8 @@ Aby zablokować taki ruch, użyj `region denyf *`. Flagi regionów nazwanych ust
 
 #### Podgląd lub zmiana polityki advertu GPS
 **Użycie:**
+- `get advert.loc`
+- `set advert.loc <policy>`
 - `gps advert`
 - `gps advert <policy>`
 
@@ -984,9 +1119,11 @@ Aby zablokować taki ruch, użyj `region denyf *`. Flagi regionów nazwanych ust
 - `policy`: `none`|`share`|`prefs`
   - `none`: nie dołączaj lokalizacji do advertów
   - `share`: udostępniaj lokalizację GPS (z SensorManager)
-  - `prefs`: lokalizacja przechowywana w ustawieniach lat i lon węzła
+  - `prefs`: lokalizacja przechowywana w ustawieniach `lat` i `lon` węzła, która może różnić się od pozycji GPS
 
 **Domyślnie:** `prefs`
+
+Preferowany zapis to `get/set advert.loc`. Starsze polecenie `gps advert` zachowano dla zgodności i jest dostępne tylko na urządzeniu z podłączonym GPS.
 
 ---
 

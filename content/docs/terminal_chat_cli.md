@@ -1,7 +1,6 @@
 ---
 title: Terminal Chat CLI
 description: Polecenia Terminal Chat CLI w MeshCore z opisami i przykładami użycia. Konfiguracja radia LoRa, nazwy i lokalizacji urządzenia oraz ustawianie zegara.
-order: 3
 sourceUrl: https://docs.meshcore.io/terminal_chat_cli
 createdAt: 22.08.2026
 updatedAt: 10.11.2026
@@ -41,7 +40,7 @@ set af {air-time-factor}
 ```
 Ustawia współczynnik czasu nadawania (air-time-factor).
 
-> Terminal Chat nie obsługuje `set dutycycle`, dlatego nadal używa `set af`. Polecenie `set dutycycle` jest dostępne w firmware Repeater, Room serwer, Sensor i Companion Radio, opisanym na stronie [Polecenia CLI](./cli_commands.md). Terminal Chat ma własną obsługę ustawień, ograniczoną do sześciu poleceń `set` wymienionych powyżej.
+> Terminal Chat nie obsługuje `set dutycycle`, dlatego nadal używa `set af`. Polecenie `set dutycycle` jest dostępne dla [repeaterów, room serwerów i czujników](./cli_commands.md) oraz dla [companionów](./companion_cli.md). Terminal Chat ma własną obsługę ustawień, ograniczoną do sześciu poleceń `set` wymienionych powyżej.
 
 ```mccli
 time {epoch-secs}

@@ -1,4 +1,7 @@
-<script type="module" src="/js/docs.js"></script>
+<script type="module" src="/js/topbar.js"></script>
+<script type="module" src="/js/docs-search.js"></script>
+<% (locals.scripts || []).forEach(src => { %><script type="module" src="<%= src %>"></script>
+<% }) %>
 <template id="sw-messages" data-offline="Połączenie z internetem zostało zerwane. Odwiedzone strony dokumentacji nadal są dostępne offline." data-online="Połączenie zostało przywrócone."></template>
 <script type="module" src="/js/sw-register.js"></script>
 <script type="module" src="<%= cdn %>/js/meshcore/offline-toast.js"></script>

@@ -1,10 +1,9 @@
 ---
 title: Przydziały identyfikatorów
 description: Przydziały identyfikatorów danych grupowych w protokole MeshCore. Sprawdź zajęte zakresy, numery do testów oraz zasady rezerwacji dla własnej aplikacji.
-order: 8
 sourceUrl: https://docs.meshcore.io/number_allocations
 createdAt: 22.08.2026
-updatedAt: 10.11.2026
+updatedAt: 3.12.2026
 ---
 
 # Przydziały identyfikatorów
@@ -29,6 +28,9 @@ Podczas tworzenia aplikacji korzystaj z zakresu testowego. O stały przydział i
 | 0120               | MCO Advanced                           | most.original.address@gmail.com - https://hdden.ru/MCOa/                         |
 | 0130 - 013F        | StreamSensor                           | william@housedillon.com - https://housedillon.com/blog/lora-e5-with-seeed-fusion |
 | 0140               | Nelos                                  | support@nelos.app - https://nelos.app                                            |
+| 0150               | Road Events                            | juraj@bednar.io - https://github.com/jooray/roadbeacon/blob/main/nips/road-events.md |
+| 0160               | Knit                                   | jeff@getknit.app - https://getknit.app                                           |
+| 0170               | MeshTrax                               | venahamtrack@gmail.com - https://github.com/venamartin/meshtrax                   |
 | FF00 - FFFF        | Zarezerwowane do testów |                                                                                  |
 
 Dla własnej aplikacji wybierz wolny identyfikator lub zakres z przedziału `0100 - FEFF`.

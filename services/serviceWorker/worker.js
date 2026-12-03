@@ -15,7 +15,7 @@ const NETWORK_TIMEOUT_MS = 5000;
 const MAX_PAGES = 80;
 const MAX_API = 20;
 const MAX_EXTERNAL = 150;
-const AJAX_HEADER = 'X-Docs-Ajax';
+const FETCH_HEADER = 'X-Docs-Fetch';
 const EXTERNAL_DESTINATIONS = new Set(['style', 'script', 'font', 'image']);
 const PASSTHROUGH_PATHS = new Set([ENDPOINTS.serviceWorker, '/robots.txt', '/sitemap.xml']);
 
@@ -62,7 +62,7 @@ const networkFirst = async (event, request, cacheName, maxEntries, key = request
 
 const pageKey = url => new Request(url.origin + url.pathname);
 
-const ajaxKey = url => new Request(`${url.origin}${url.pathname}?docs-ajax=1`);
+const fragmentKey = url => new Request(`${url.origin}${url.pathname}?docs-fetch=1`);
 
 // A redirected response cannot be served for a navigation request, so it is stored as a plain copy
 const unredirect = async response => response.redirected
@@ -164,6 +164,6 @@ self.addEventListener('fetch', event => {
 
 	if (PRECACHE.has(url.pathname)) respond(() => networkFirst(event, request, STATIC_CACHE));
 	else if (url.pathname === ENDPOINTS.search) respond(() => networkFirst(event, request, API_CACHE, MAX_API));
-	else if (request.headers.has(AJAX_HEADER)) respond(() => networkFirst(event, request, PAGES_CACHE, MAX_PAGES, ajaxKey(url)));
+	else if (request.headers.has(FETCH_HEADER)) respond(() => networkFirst(event, request, PAGES_CACHE, MAX_PAGES, fragmentKey(url)));
 	else if (request.mode === 'navigate' || PAGE_PATHS.has(url.pathname)) respond(() => handleNavigation(event, request, url));
 });

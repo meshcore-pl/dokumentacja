@@ -1,7 +1,6 @@
 ---
 title: Kody QR
 description: Sprawdź formaty kodów QR w aplikacji MeshCore. Dowiedz się, jak tworzyć linki do udostępniania kanałów i kontaktów oraz jakie parametry w nich umieszczać.
-order: 11
 sourceUrl: https://docs.meshcore.io/qr_codes
 createdAt: 22.08.2026
 updatedAt: 10.11.2026
@@ -42,4 +41,4 @@ meshcore://contact/add?name=Example+Contact&public_key=9cd8fcf22a47333b591d96a2b
     - `1`: Companion
     - `2`: Repeater
     - `3`: Room serwer
-    - `4`: Sensor
+    - `4`: Czujnik
