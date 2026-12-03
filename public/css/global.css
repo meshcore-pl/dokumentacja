@@ -1,9 +1,9 @@
 :root {
 	--bg: #0a0c11;
-	--bg-elevated: #10131a;
-	--bg-hover: #14171e;
-	--border: #1a1e26;
-	--border-soft: #14171e;
+	--bg-elevated: #0d1422;
+	--bg-hover: #0f1928;
+	--border: #182338;
+	--border-soft: #121b2c;
 	--text: #dee2ea;
 	--text-muted: #a5adba;
 	--text-faint: #7a8494;
@@ -22,13 +22,13 @@
 	--accent-soft: #111b2b;
 	--accent-border: #2a4470;
 	--glass-bg: rgba(10, 12, 17, .3);
-	--glass-border: rgba(255, 255, 255, .1);
+	--glass-border: rgba(120, 170, 255, .16);
 	--accent-hover-bg: rgba(77, 159, 255, .12);
 	--accent-press-bg: rgba(77, 159, 255, .24);
 	--focus-border: #2f5b96;
 	--scrollbar-size: 10px;
-	--scrollbar-thumb: rgba(255, 255, 255, .26);
-	--scrollbar-thumb-hover: rgba(255, 255, 255, .42);
+	--scrollbar-thumb: rgba(120, 170, 255, .28);
+	--scrollbar-thumb-hover: rgba(120, 170, 255, .46);
 	--font-heading: 'Space Grotesk', system-ui, sans-serif;
 	--font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 	--font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, Consolas, monospace;

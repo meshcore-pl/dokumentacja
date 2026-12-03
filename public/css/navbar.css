@@ -126,18 +126,23 @@
 }
 
 #topbar__nav a:hover {
-	background: rgba(255, 255, 255, .06);
+	background: rgba(77, 159, 255, .09);
 	color: #fff;
 	text-decoration: none;
 }
 
 #topbar__nav a.active {
-	background: var(--accent-hover-bg);
-	color: var(--accent-strong);
+	background: rgba(77, 159, 255, .15);
+	color: var(--text-bright);
 }
 
-#topbar__nav a:active {
-	background: var(--accent-press-bg);
+#topbar__nav a.active:hover {
+	background: rgba(77, 159, 255, .21);
+	color: #fff;
+}
+
+#topbar__nav a:active, #topbar__nav a.active:active {
+	background: rgba(77, 159, 255, .28);
 	color: #fff;
 }
 

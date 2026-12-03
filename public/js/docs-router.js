@@ -83,7 +83,8 @@ document.addEventListener('click', e => {
 	if (samePath && url.hash) return;
 
 	e.preventDefault();
-	if (!samePath) void navigate(url.href);
+	if (samePath) view.querySelector('#docs-content').focus({ preventScroll: true });
+	else void navigate(url.href);
 });
 
 window.addEventListener('popstate', () => {

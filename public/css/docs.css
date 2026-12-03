@@ -375,7 +375,7 @@
 }
 
 .prose tbody tr:hover {
-	background: rgba(255, 255, 255, .035);
+	background: rgba(77, 159, 255, .06);
 }
 
 .prose tr:last-child td {
@@ -481,7 +481,7 @@
 
 .docs-pagination__link:hover {
 	border-color: var(--accent-border);
-	background: rgba(255, 255, 255, .03);
+	background: rgba(77, 159, 255, .07);
 	text-decoration: none;
 }
 
