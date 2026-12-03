@@ -25,20 +25,23 @@ const loadIndex = () => {
 	return indexPromise;
 };
 
+const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '').replaceAll('ł', 'l');
+
 const search = (index, query) => {
-	const q = query.toLowerCase();
+	const q = normalize(query);
+	const matches = text => normalize(text).includes(q);
 	const found = [];
 
 	for (const page of index) {
 		if (found.length >= MAX_RESULTS) break;
 
-		if (page.title.toLowerCase().includes(q) || page.group.toLowerCase().includes(q)) {
+		if (matches(page.title) || matches(page.group)) {
 			found.push({ url: page.url, title: page.title, meta: page.group });
 		}
 
 		for (const heading of page.headings) {
 			if (found.length >= MAX_RESULTS) break;
-			if (heading.text.toLowerCase().includes(q)) found.push({ url: `${page.url}#${heading.id}`, title: heading.text, meta: `${page.group} › ${page.title}` });
+			if (matches(heading.text)) found.push({ url: `${page.url}#${heading.id}`, title: heading.text, meta: `${page.group} › ${page.title}` });
 		}
 	}
 
@@ -70,7 +73,10 @@ const setActive = i => {
 	if (!els.length) return;
 
 	activeIndex = (i + els.length) % els.length;
-	els.forEach((el, index) => el.classList.toggle('topbar__search-result--active', index === activeIndex));
+	els.forEach((el, index) => {
+		el.classList.toggle('topbar__search-result--active', index === activeIndex);
+		el.setAttribute('aria-selected', String(index === activeIndex));
+	});
 	els[activeIndex].scrollIntoView({ block: 'nearest' });
 	input.setAttribute('aria-activedescendant', els[activeIndex].id);
 };
@@ -88,6 +94,7 @@ const createResult = ({ url, title, meta }, i) => {
 	a.id = `topbar__search-result-${i}`;
 	a.className = 'topbar__search-result';
 	a.setAttribute('role', 'option');
+	a.setAttribute('aria-selected', 'false');
 	a.append(createText('topbar__search-result-title', title), createText('topbar__search-result-meta', meta));
 	return a;
 };

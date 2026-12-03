@@ -5,8 +5,8 @@ import getDocs from '../docs.js';
 
 const PUBLIC_DIR = path.join(import.meta.dirname, '../../public');
 const TEMPLATE_PATH = path.join(import.meta.dirname, 'worker.js');
-const PRECACHE_DIRS = ['css', 'images', 'js', 'logo'];
-const EXTRA_FILES = ['favicon.ico', 'icons.svg', 'manifest.webmanifest'];
+const PRECACHE_DIRS = ['css', 'images', 'js'];
+const EXTRA_FILES = ['favicon.ico', 'icons.svg', 'manifest.webmanifest', 'logo/android-chrome-192x192.png', 'logo/favicon-64x64.png'];
 const EXCLUDED_RE = /\.(map|md|txt)$|(^|\/)LICENSE[^/]*$|\.LICENSE$/;
 
 const ENDPOINTS = { serviceWorker: '/service-worker.js', search: '/api/v1/docs/search-index', offline: '/offline' };

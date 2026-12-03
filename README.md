@@ -1,7 +1,7 @@
 # docs.meshcorepolska.org
-Spolszczona dokumentacja [MeshCore](https://github.com/meshcore-dev/MeshCore) - firmware i protokołu do budowy sieci mesh LoRa.
+Polskojęzyczna dokumentacja techniczna [MeshCore](https://github.com/meshcore-dev/MeshCore), obejmująca oprogramowanie, protokoły komunikacyjne oraz narzędzia do budowy i obsługi sieci mesh opartych na technologii LoRa.
 
-Źródło oryginału: https://github.com/meshcore-dev/MeshCore/tree/main/docs
+Źródło: https://github.com/meshcore-dev/MeshCore/tree/main/docs
 
 ## Stos technologiczny
 Node.js + Express, treść w Markdown (`content/docs/`) renderowana przez `marked` + `frontmatter-md`, widoki EJS.
@@ -12,7 +12,7 @@ Node.js + Express, treść w Markdown (`content/docs/`) renderowana przez `marke
 
 ## Uruchomienie
 ```bash
-git clone https://github.com/meshcore-pl/dokumentacja.git
+git clone --recurse-submodules https://github.com/meshcore-pl/dokumentacja.git
 cd dokumentacja
 npm install
 cp .env.example .env
@@ -27,6 +27,11 @@ Domyślnie serwer nasłuchuje na porcie z `.env` (`PORT=8080`), pod adresem `DOM
 | `NODE_ENV` | `development` lub `production`  | `development`      |
 | `DOMAIN`   | Adres, pod którym działa serwer | `http://127.0.0.1` |
 | `PORT`     | Port nasłuchiwania              | `8080`             |
+| `CDN_SEFINEK_URL` | Adres CDN ze wspólnymi skryptami i stylami (wymagany) | `https://cdn.sefinek.net` |
+| `REDIS_HOST`      | Host Redisa używanego przez rate limit                | `127.0.0.1`               |
+| `REDIS_PASSWD`    | Hasło do Redisa                                       |                           |
+
+Rate limit działa tylko w `production`. Gdy Redis jest niedostępny, strona działa dalej bez limitu.
 
 ### Struktura projektu
 ```

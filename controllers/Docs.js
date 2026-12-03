@@ -9,6 +9,11 @@ export const page = (req, res) => {
 	const docsPage = bySlug.get(req.params.slug ?? '');
 	if (!docsPage) return renderError(res, 404);
 
+	if (req.path !== docsPage.url) {
+		const queryStart = req.originalUrl.indexOf('?');
+		return res.redirect(301, `${docsPage.url}${queryStart === -1 ? '' : req.originalUrl.slice(queryStart)}`);
+	}
+
 	const meta = {
 		title: docsPage.seoTitle || `${docsPage.title} | ${SITE_NAME}`,
 		description: docsPage.description || `${docsPage.title} - dokumentacja MeshCore.`,

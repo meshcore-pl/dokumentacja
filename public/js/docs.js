@@ -10,6 +10,14 @@ let firstInit = true;
 let controller = null;
 let saveTimer = 0;
 
+const safeDecode = str => {
+	try {
+		return decodeURIComponent(str);
+	} catch {
+		return str;
+	}
+};
+
 const highlightCode = async content => {
 	try {
 		const { highlightCodeBlocks } = await import(`${document.body.dataset.cdn}/js/codeBlocks.js`);
@@ -28,7 +36,7 @@ const initScroll = (content, signal) => {
 	const isWindowScroll = () => getComputedStyle(content).overflowY === 'visible';
 
 	const targetFor = hash => hash && hash[0] === '#' && hash.length > 1
-		? content.querySelector(`#${CSS.escape(decodeURIComponent(hash.slice(1)))}`)
+		? content.querySelector(`#${CSS.escape(safeDecode(hash.slice(1)))}`)
 		: null;
 
 	let activeId = null;
