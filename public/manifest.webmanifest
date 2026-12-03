@@ -1,7 +1,7 @@
 {
-	"name": "MeshCore Docs",
-	"short_name": "MeshCore Docs",
-	"description": "Spolszczona dokumentacja MeshCore - protokół, CLI i narzędzia sieci mesh LoRa.",
+	"name": "Dokumentacja techniczna MeshCore",
+	"short_name": "Dokumentacja MeshCore",
+	"description": "Polskojęzyczna dokumentacja techniczna MeshCore, obejmująca protokoły komunikacyjne, polecenia CLI oraz narzędzia do obsługi sieci mesh opartych na technologii LoRa.",
 	"lang": "pl",
 	"start_url": "/",
 	"display": "standalone",
