@@ -5,11 +5,11 @@ import helmet from 'helmet';
 import pkg from './package.json' with { type: 'json' };
 
 // Middleware imports
-import timeout from './middlewares/timeout.js';
-import logger from './global/middlewares/morgan.js';
-import limiter from './middlewares/ratelimit.js';
+import timeout from './middleware/timeout.js';
+import logger from './global/middleware/morgan.js';
+import limiter from './middleware/ratelimit.js';
 import renderError from './utils/renderError.js';
-import noindex from './global/middlewares/noindex.js';
+import noindex from './global/middleware/noindex.js';
 import buildSeo, { SITE_NAME } from './utils/seo.js';
 
 // Routes

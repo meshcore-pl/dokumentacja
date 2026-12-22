@@ -40,7 +40,7 @@ routes/        trasy Express (Web.js, Api.js)
 controllers/   obsługa żądań
 services/      Markdown, dane dokumentacji, service worker
 views/         szablony EJS
-middlewares/   rate limit, timeout
+middleware/    rate limit, timeout
 utils/         funkcje pomocnicze
 public/        statyczne zasoby (CSS, JS, logo)
 global/        submoduł współdzielony z innymi serwisami MeshCore
