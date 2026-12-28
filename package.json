@@ -22,20 +22,20 @@
     "update": "npm run pull && npm ci --omit=dev && pm2 restart mcd"
   },
   "dependencies": {
-    "axios": "^1.22.0",
+    "axios": "^1.23.0",
     "ejs": "^7.0.2",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
     "frontmatter-md": "^2.0.0",
     "helmet": "^9.0.0",
-    "marked": "^18.4.1",
+    "marked": "^18.4.4",
     "morgan": "^1.12.1",
     "rate-limit-redis": "^6.0.2",
     "redis": "^6.4.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "globals": "^17.15.0"
+    "globals": "^17.15.1"
   },
   "engines": {
     "node": ">=26.0.0"
