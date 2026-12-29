@@ -7,7 +7,7 @@ const PUBLIC_DIR = path.join(import.meta.dirname, '../../public');
 const TEMPLATE_PATH = path.join(import.meta.dirname, 'worker.js');
 const PRECACHE_DIRS = ['css', 'images', 'js'];
 const EXTRA_FILES = ['favicon.ico', 'icons.svg', 'manifest.webmanifest'];
-const EXCLUDED_RE = /\.(map|md|txt)$|(^|\/)LICENSE[^/]*$|\.LICENSE$|\/images\/logo\/(?!(android-chrome-192x192|favicon-64x64)\.png$)/;
+const EXCLUDED_RE = /\.(map|md|txt)$|(^|\/)LICENSE[^/]*$|\.LICENSE$|\/images\/logo\/(?!(app-logo-192x192|favicon-64x64)\.png$)/;
 
 const ENDPOINTS = { serviceWorker: '/service-worker.js', search: '/api/v1/docs/search-index', offline: '/offline' };
 const OFFLINE_HEADER = 'X-Offline-Precache';
