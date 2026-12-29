@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 800 800" role="img" aria-label="Dokumentacja MeshCore">
+	<rect id="background" width="800" height="800" rx="176" fill="#0a0c11"/>
+	<g id="logo" transform="translate(80 80) scale(0.64)">
+		<path id="mast" d="M500.5 175A55.5 55.5 0 0 1 516.5 283.5L583 533L500.5 592L418 533L484.5 283.5A55.5 55.5 0 0 1 500.5 175ZM500.5 324L482 394H519ZM475 415L500.5 444L526 415ZM470 441L455 495L488 461ZM531 441L513 461L546 495ZM500.5 474L452 528H549ZM458 548L500.5 592L543 548Z" fill="#02f7d9" fill-rule="evenodd"/>
+		<g id="half">
+			<path d="M348 105C270 171 270 287 347 351M406 147C350 187 350 270 404 310" fill="none" stroke="#1099fd" stroke-width="37" stroke-linecap="round"/>
+			<path d="M190 515H165Q143 515 137 537L65 803Q61 822 77 829Q88 833 102 826L150 700Z" fill="#02f7d9"/>
+			<path d="M118 755L100 826C230 775 400 795 450 870H500V780L300 700Z" fill="#1099fd"/>
+			<path d="M194 495Q192 512 178 515L114 774C260 735 425 760 472 851L500 850V800L240 480Z" fill="#011550"/>
+			<path d="M501 592L455 546L229 476H212Q197 477 193 494L139 738Q138 746 146 745C280 725 425 760 480 846Q470 850 450 869Q466 889 501 889Z" fill="#02f7d9"/>
+			<path d="M229 476C335 481 455 535 481 614L476 802C405 725 290 700 190 701Z" fill="#fdfdfd"/>
+			<path d="M260 563Q345 563 421 621M250 627Q340 625 421 686" fill="none" stroke="#74cffd" stroke-width="26" stroke-linecap="round"/>
+		</g>
+		<use href="#half" transform="matrix(-1 0 0 1 1001 0)"/>
+	</g>
+</svg>
