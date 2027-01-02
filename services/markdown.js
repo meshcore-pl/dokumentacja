@@ -55,8 +55,32 @@ const MD_LINK_RE = /^\.?\/?([\w-]+)\.md(#.*)?$/;
 const OWN_ORIGIN_RE = /^https?:\/\/(www\.)?docs\.meshcorepolska\.org(\/|$)/i;
 const FAMILY_RE = /^https?:\/\/([a-z0-9-]+\.)*(meshcorepolska\.org|meshcore\.io|sefinek\.net|meshcoreprofiles\.com)(\/|$)/i;
 
+const BADGES_RE = /^\{badges:\s*([^}]+)}$/;
+const VERSION_RE = /^v\d+(\.\d+)+$/;
+const BADGES = {
+	serial: { text: 'Tylko port szeregowy', title: 'Nie działa zdalnie, wymaga połączenia przez port szeregowy' },
+	dev: { text: 'Testowe', title: 'Dostępne tylko w gałęzi dev, jeszcze bez stabilnego wydania' },
+	deprecated: { text: 'Przestarzałe', title: 'Może zniknąć w kolejnych wersjach firmware' },
+};
+
+const renderBadge = name => {
+	if (VERSION_RE.test(name)) return `<span class="badge" title="Pierwsze wydanie firmware z tym poleceniem">Od ${name}</span>`;
+	if (!Object.hasOwn(BADGES, name)) throw new Error(`Nieznana plakietka "${name}"`);
+
+	const { text, title } = BADGES[name];
+	return `<span class="badge badge--${name}" title="${title}">${text}</span>`;
+};
+
 const createRenderer = resolveSlug => {
 	const renderer = new marked.Renderer();
+
+	const baseParagraph = renderer.paragraph.bind(renderer);
+	renderer.paragraph = token => {
+		const match = BADGES_RE.exec(token.text.trim());
+		if (!match) return baseParagraph(token);
+
+		return `<div class="badges">${match[1].split(',').map(name => renderBadge(name.trim())).join('')}</div>\n`;
+	};
 
 	renderer.heading = token => {
 		const id = getHeadingId(token);
