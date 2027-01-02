@@ -32,7 +32,9 @@ app.locals.domain = `${DOMAIN}${isProd ? '' : `:${PORT}`}`;
 app.locals.buildSeo = buildSeo;
 app.locals.siteName = SITE_NAME;
 app.locals.cdn = CDN_SEFINEK_URL;
-app.locals.version = version;
+const [releaseVersion, buildMetadata = ''] = version.split('+');
+app.locals.version = releaseVersion;
+app.locals.versionDate = (/^\d{8}$/).test(buildMetadata) ? buildMetadata.replace(/^(\d{4})(\d{2})(\d{2})$/, '$3.$2.$1') : '';
 
 // Use middlewares
 app.use(helmet({

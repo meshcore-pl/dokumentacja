@@ -3,7 +3,7 @@ title: FAQ
 description: Odpowiedzi na najczęstsze pytania o pierwszą konfigurację urządzeń MeshCore, administrację serwerem, obsługę T-Deck i rozwiązywanie problemów z siecią.
 sourceUrl: https://docs.meshcore.io/faq
 createdAt: 22.08.2026
-updatedAt: 22.11.2026
+updatedAt: 2.01.2027
 ---
 
 # Najczęściej zadawane pytania
@@ -158,7 +158,7 @@ Room serwerem można zarządzać zdalnie z T-Deck z odblokowaną administracją 
 
 Room serwer domyślnie przechowuje do 32 ostatnich wiadomości (`MAX_UNSYNCED_POSTS`). Po połączeniu klient synchronizuje zachowane wiadomości nowsze niż jego znacznik ostatniej synchronizacji. Starsze wpisy mogły już zostać nadpisane. Historia jest przechowywana w RAM i znika po restarcie room serwera.
 
-Room serwer może również przekazywać pakiety po włączeniu tej funkcji poleceniem `set repeat on`. Takie połączenie obu ról nazywamy room-peaterem. Nie udostępnia wtedy pełnego zestawu funkcji repeatera ani wszystkich opcji zdalnej administracji dostępnych w firmware repeatera.
+W firmware starszym niż 1.18 room serwer może również przekazywać pakiety po włączeniu tej funkcji poleceniem `set repeat on`. Nowsze wersje nie pozwalają jej włączyć. Takie połączenie obu ról nazywamy room-peaterem. Nie udostępnia ono pełnego zestawu funkcji repeatera ani wszystkich opcji zdalnej administracji dostępnych w firmware repeatera.
 
 Zaleca się uruchamianie repeatera i room serwera na osobnych urządzeniach.
 
@@ -440,7 +440,7 @@ Więcej o korekcji błędów: [Forward Error Correction and Code Rate](https://w
 
 ### 5.2. Czy klienci MeshCore przekazują pakiety dalej (repeat)?
 Domyślnie companiony nie przekazują pakietów innych użytkowników. To założenie projektu, w którym priorytetem jest dostarczanie wiadomości. Ogranicza ono ruch radiowy i liczbę kolizji utrudniających komunikację.
-Pakiety przekazują repeatery i room-peatery, czyli room serwery z włączonym `set repeat on`. Wyjątkiem po stronie klientów jest companion z włączonym repeat mode, który działa z dodatkowymi ograniczeniami. Role urządzeń opisano we [wprowadzeniu MeshCore Polska](https://meshcorepolska.org/dokumentacja/meshcore/wprowadzenie#role-urzadzen).
+Pakiety przekazują repeatery i room-peatery, czyli room serwery z przekazywaniem włączonym przez `set repeat on` (możliwe tylko w firmware starszym niż 1.18). Wyjątkiem po stronie klientów jest companion z włączonym repeat mode, który działa z dodatkowymi ograniczeniami. Role urządzeń opisano we [wprowadzeniu MeshCore Polska](https://meshcorepolska.org/dokumentacja/meshcore/wprowadzenie#role-urzadzen).
 
 ### 5.3. Co się dzieje, gdy węzeł pozna trasę przez mobilnego repeatera, a ten repeater zniknie?
 Jeśli repeater na zapisanej trasie stanie się nieosiągalny, klient nadal spróbuje wysłać wiadomość tą trasą. Po trzech nieudanych próbach aplikacja domyślnie zresetuje ścieżkę i wyśle wiadomość w trybie flood. Można to wyłączyć w ustawieniach. Jeśli odbiorca jest osiągalny bezpośrednio lub przez inny repeater, kolejne wiadomości będą korzystać z nowej trasy. Ścieżkę można też ustawić ręcznie, wskazując znany repeater.

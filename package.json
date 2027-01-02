@@ -1,6 +1,6 @@
 {
   "name": "meshcore-polska-docs",
-  "version": "1.2.0",
+  "version": "1.2.1+20270102",
   "private": true,
   "homepage": "https://docs.meshcorepolska.org",
   "bugs": {
@@ -28,7 +28,7 @@
     "express-rate-limit": "^8.7.6",
     "frontmatter-md": "^2.0.0",
     "helmet": "^9.0.0",
-    "marked": "^18.4.4",
+    "marked": "^18.4.5",
     "morgan": "^1.12.1",
     "rate-limit-redis": "^6.0.2",
     "redis": "^6.4.0"

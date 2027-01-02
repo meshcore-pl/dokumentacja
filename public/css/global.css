@@ -55,7 +55,6 @@ body {
 	-webkit-font-smoothing: antialiased;
 }
 
-/* Stała warstwa zamiast background-attachment: fixed, które wymusza przemalowanie przy każdym przewinięciu */
 body::before {
 	content: '';
 	position: fixed;

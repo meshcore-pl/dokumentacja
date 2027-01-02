@@ -3,7 +3,7 @@ title: Przydziały identyfikatorów
 description: Przydziały identyfikatorów danych grupowych w protokole MeshCore. Sprawdź zajęte zakresy, numery do testów oraz zasady rezerwacji dla własnej aplikacji.
 sourceUrl: https://docs.meshcore.io/number_allocations
 createdAt: 22.08.2026
-updatedAt: 3.12.2026
+updatedAt: 2.01.2027
 ---
 
 # Przydziały identyfikatorów
@@ -31,6 +31,8 @@ Podczas tworzenia aplikacji korzystaj z zakresu testowego. O stały przydział i
 | 0150               | Road Events                            | juraj@bednar.io - https://github.com/jooray/roadbeacon/blob/main/nips/road-events.md |
 | 0160               | Knit                                   | jeff@getknit.app - https://getknit.app                                           |
 | 0170               | MeshTrax                               | venahamtrack@gmail.com - https://github.com/venamartin/meshtrax                   |
+| 0180               | meshseq                                | gurton-thego@proton.me - https://github.com/gurton-thego/meshseq                 |
+| 0190               | Meshage                                | meshage@slackspace.net - https://meshage.me                                      |
 | FF00 - FFFF        | Zarezerwowane do testów |                                                                                  |
 
 Dla własnej aplikacji wybierz wolny identyfikator lub zakres z przedziału `0100 - FEFF`.

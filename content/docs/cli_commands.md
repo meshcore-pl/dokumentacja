@@ -3,7 +3,7 @@ title: Polecenia CLI
 description: Polecenia CLI MeshCore dla repeaterów, room serwerów i czujników. Poznaj składnię komend, konfigurację radia, zarządzanie urządzeniem i diagnostykę sieci.
 sourceUrl: https://docs.meshcore.io/cli_commands
 createdAt: 22.08.2026
-updatedAt: 3.12.2026
+updatedAt: 2.01.2027
 ---
 
 # Polecenia CLI
@@ -232,6 +232,21 @@ Flagi pozostają ustawione do restartu węzła lub wykonania `clear stats`.
 
 ---
 
+### Stan zasilania
+**Użycie:** `power`
+
+**Format odpowiedzi:** `batt:<mV> mV usb:<stan> solar_chg:<stan> ext:<stan> charger:<stan>`
+
+- `batt`: napięcie baterii w mV
+- `usb`: zasilanie z USB (`yes`, `no` lub `n/a`, gdy płytka go nie wykrywa)
+- `solar_chg`: ładowanie z panelu słonecznego (`yes`, `no` lub `n/a`, gdy płytka go nie wykrywa)
+- `ext`: zasilanie zewnętrzne (`yes` lub `no`)
+- `charger`: aktywne ładowanie (`yes` lub `no`)
+
+**Uwaga:** wymaga firmware 1.18+. Oryginalna dokumentacja nie opisuje tego polecenia.
+
+---
+
 ## Konfiguracja
 
 ### Radio
@@ -293,10 +308,18 @@ Dobierz parametry zgodnie z instrukcją urządzenia. **Zbyt wysokie lub zbyt nis
 #### Podgląd lub zmiana częstotliwości tego węzła
 **Użycie:**
 - `get freq`
+- `set freq <frequency>`
+
+**Parametry:**
+- `frequency`: częstotliwość w MHz
 
 **Domyślnie:** `869.618`
 
-Do zmiany częstotliwości użyj [`set radio <freq>,<bw>,<sf>,<cr>`](#podglad-lub-zmiana-parametrow-radiowych-tego-wezla) i uruchom węzeł ponownie. W oryginale wymieniono też `set freq <frequency>`, którego ta wersja firmware nie obsługuje.
+**Tylko przez port szeregowy:**
+- `get freq`: Nie
+- `set freq`: Tak
+
+**Uwaga:** zmiana zaczyna obowiązywać po restarcie. Zdalnie częstotliwość zmienisz poleceniem [`set radio <freq>,<bw>,<sf>,<cr>`](#podglad-lub-zmiana-parametrow-radiowych-tego-wezla).
 
 ---
 
@@ -344,6 +367,21 @@ Do zmiany częstotliwości użyj [`set radio <freq>,<bw>,<sf>,<cr>`](#podglad-lu
 
 ---
 
+#### Podgląd lub zmiana dodatkowych współczynników rozpraszania (tylko repeater z układem LR2021)
+**Użycie:**
+- `get extra.sf`
+- `set extra.sf <sf1>[,<sf2>,<sf3>]`
+
+**Parametry:**
+- `sf1`, `sf2`, `sf3`: do 3 dodatkowych współczynników rozpraszania, oddzielonych przecinkami bez spacji. Każdy musi być wyższy od głównego SF o najwyżej 4 i nie większy niż 12.
+
+**Uwagi:**
+- Gdy główny SF wynosi 10 lub więcej, można ustawić tylko jeden dodatkowy.
+- `get extra.sf` zwraca listę oddzieloną przecinkami albo `No extra SF configured`, jeśli niczego nie ustawiono.
+- Wymaga firmware 1.17+. Dokumentacja źródłowa wersji 1.19 nie opisuje tego polecenia.
+
+---
+
 ### System
 
 #### Podgląd lub zmiana nazwy tego węzła
@@ -358,7 +396,7 @@ Do zmiany częstotliwości użyj [`set radio <freq>,<bw>,<sf>,<cr>`](#podglad-lu
 
 **Domyślnie:** zależy od płytki
 
-**Uwaga:** nazwa może mieć do 24 bajtów, jeśli ustawiono lokalizację, lub do 32 bajtów bez lokalizacji. Polskie litery i emoji mogą zajmować więcej niż jeden bajt w UTF-8.
+**Uwaga:** nazwa może mieć do 23 bajtów, jeśli ustawiono lokalizację, lub do 31 bajtów bez lokalizacji. Dłuższa zostanie ucięta. Polskie litery i emoji mogą zajmować więcej niż jeden bajt w UTF-8.
 
 ---
 
@@ -396,7 +434,7 @@ Do zmiany częstotliwości użyj [`set radio <freq>,<bw>,<sf>,<cr>`](#podglad-lu
 - `set prv.key <private_key>`
 
 **Parametry:**
-- `private_key`: klucz prywatny w formacie hex (64 znaki hex)
+- `private_key`: klucz prywatny w formacie hex (128 znaków hex, czyli 64 bajty)
 
 **Tylko przez port szeregowy:**
 - `get prv.key`: Tak
@@ -523,7 +561,9 @@ Do zmiany częstotliwości użyj [`set radio <freq>,<bw>,<sf>,<cr>`](#podglad-lu
 **Parametry:**
   - `state`: `on`|`off`
 
-**Domyślnie:** `on`
+**Domyślnie:** `on` (repeater), `off` (room serwer)
+
+**Uwaga:** od firmware 1.18 na room serwerze nie można włączyć przekazywania. Polecenie `set repeat on` zwraca wtedy `ERR - repeat now deprecated`.
 
 ---
 
@@ -559,7 +599,7 @@ Do zmiany częstotliwości użyj [`set radio <freq>,<bw>,<sf>,<cr>`](#podglad-lu
   - `moderate`: pakiety są odrzucane, jeśli ID/hash repeatera pojawia się 2 lub więcej razy (1 bajt), 1 lub więcej (2 bajty), 1 lub więcej (3 bajty)
   - `strict`: pakiety są odrzucane, jeśli ID/hash repeatera pojawia się 1 lub więcej razy (1 bajt), 1 lub więcej (2 bajty), 1 lub więcej (3 bajty)
 
-**Domyślnie:** `off`
+**Domyślnie:** `minimal` na nowych repeaterach od firmware 1.18, wcześniej `off`. Aktualizacja nie zmienia zapisanego ustawienia.
 
 **Uwaga:** funkcja wykrywa pakiety flood krążące w pętli i je odrzuca. Takie pętle obserwowano w sieciach z repeaterami używającymi zmodyfikowanego firmware. Zmiana payloadu przed przekazaniem może uniemożliwić rozpoznanie duplikatu i wywołać burzę pakietów trwającą do wyczerpania limitu hopów. Funkcję dodano w firmware 1.14.
 
